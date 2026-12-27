@@ -1,0 +1,159 @@
+/* ==========================================
+   PAGE CONTAINER
+   ========================================== */
+
+.page {
+  width: min(480px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 28px 0 45px;
+}
+
+/* ==========================================
+   BACK BUTTON
+   ========================================== */
+
+.back-button {
+  display: inline-block;
+  margin-bottom: 20px;
+
+  color: var(--brand-dark);
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.back-button:hover {
+  color: var(--brand-gold);
+}
+
+/* ==========================================
+   PAGE TITLE
+   ========================================== */
+
+.page h1 {
+  margin: 0 0 24px;
+
+  text-align: center;
+
+  color: var(--brand-dark);
+  font-family: var(--heading-font);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+/* ==========================================
+   HOURS CARD (نفس تصميم كارد الفروع والتواصل)
+   حدود خضراء + ظل
+   ========================================== */
+
+.hours-list {
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--surface-color);
+
+  /* حدود خضراء + ظل خفيف */
+  border: 1.5px solid var(--brand-sage);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(128, 154, 137, 0.18);
+
+  padding: 6px 18px;
+
+  overflow: hidden;
+
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hours-list:hover {
+  border-color: var(--brand-dark);
+  box-shadow: 0 6px 18px rgba(128, 154, 137, 0.25);
+}
+
+/* ==========================================
+   HOURS ROW
+   ========================================== */
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 12px 2px;
+
+  /* خط فاصل شفاف */
+  border-bottom: 1px solid rgba(128, 154, 137, 0.22);
+}
+
+.hours-row:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================
+   DAY (أخضر غامق)
+   ========================================== */
+
+.hours-row span:first-child {
+  color: var(--brand-dark);
+
+  font-family: var(--primary-font);
+  font-size: 13.5px;
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+/* ==========================================
+   TIME (أصفر ذهبي)
+   ========================================== */
+
+.hours-row span:last-child {
+  color: var(--brand-gold);
+
+  font-family: var(--primary-font);
+  font-size: 13.5px;
+  font-weight: 700;
+
+  direction: ltr;
+  white-space: nowrap;
+  line-height: 1.4;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .page {
+    width: calc(100% - 48px);
+    padding: 22px 0 36px;
+  }
+
+  .page h1 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .hours-list {
+    padding: 4px 13px;
+    border-radius: 12px;
+  }
+
+  .hours-row {
+    padding: 11px 2px;
+    gap: 12px;
+  }
+
+  .hours-row span:first-child,
+  .hours-row span:last-child {
+    font-size: 12.5px;
+  }
+}

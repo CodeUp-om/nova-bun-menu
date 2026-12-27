@@ -1,0 +1,140 @@
+.category-filter {
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 0 20px 14px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+}
+
+.category-filter::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==============================
+   CATEGORY BUTTON
+   ============================== */
+
+.category-filter button {
+  flex-shrink: 0;
+
+  min-width: 105px;
+
+  padding: 6px 12px;
+
+  border: 1px solid #d9ddd9;
+
+  border-radius: 999px;
+
+  background: #ffffff;
+
+  color: #284038;
+
+  font-family: inherit;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* ==============================
+   ENGLISH
+   ============================== */
+
+.category-filter button span:first-child {
+  display: block;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1.2;
+}
+
+/* ==============================
+   ARABIC
+   ============================== */
+
+.category-filter button span + span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #809a89;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  line-height: 1.2;
+}
+
+/* ==============================
+   ACTIVE
+   - الإنجليزي أبيض
+   - العربي أصفر
+   ============================== */
+
+.category-filter button.active {
+  background: #284038;
+
+  border-color: #284038;
+
+  color: #ffffff;
+}
+
+.category-filter button.active span:first-child {
+  color: #ffffff;
+}
+
+.category-filter button.active span + span {
+  color: #d9a864;
+}
+
+/* ==============================
+   HOVER
+   ============================== */
+
+.category-filter button:hover {
+  border-color: #d9a864;
+
+  color: #284038;
+
+  background: rgba(217, 168, 100, 0.06);
+}
+
+/* ==============================
+   MOBILE - نفس الألوان والستايل، فقط ترتيب ومسافات
+   ============================== */
+
+@media (max-width: 600px) {
+  .category-filter {
+    justify-content: flex-start;
+
+    gap: 6px;
+
+    padding: 0 14px 12px;
+  }
+
+  /* تقليل الحجم فقط، بدون تغيير الألوان أو الخلفية أو الحدود */
+  .category-filter button {
+    min-width: 92px;
+    padding: 6px 9px;
+  }
+}

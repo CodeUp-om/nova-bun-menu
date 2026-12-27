@@ -1,0 +1,22 @@
+<header class="cafe-header">
+  <!-- Logo -->
+  <img class="cafe-logo" [src]="cafe.logo" [alt]="cafe.nameEn" />
+
+  <!-- Cafe Description -->
+  <div class="cafe-name">
+    <p>{{ cafe.description }}</p>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="cafe-navigation">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Menu
+    </a>
+
+    <a routerLink="/opening-hours" routerLinkActive="active"> Opening Hours </a>
+
+    <a routerLink="/branches" routerLinkActive="active"> Branches </a>
+
+    <a routerLink="/contact" routerLinkActive="active"> Contact </a>
+  </nav>
+</header>

@@ -1,0 +1,63 @@
+<main class="page">
+  <h1>Branches</h1>
+
+  <div class="branches-list">
+    @for (branch of cafe.branches; track branch.nameEn) {
+      <div class="branch-card">
+        <h2 class="branch-name-en">{{ branch.nameEn }}</h2>
+        <h3 class="branch-name-ar">{{ branch.nameAr }}</h3>
+
+        @if (branch.phone) {
+          <a class="branch-phone" href="tel:{{ branch.phone }}">
+            {{ branch.phone }}
+          </a>
+        }
+
+        <div class="branch-location">
+          <div class="branch-location-info">
+            <svg
+              class="map-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+
+            <span class="branch-location-text">حيل فرق - ولاية نزوى، عُمان</span>
+          </div>
+
+          <a
+            class="branch-map-button"
+            href="https://maps.google.com?q=VH57+4FP,%2015%D8%8C%20%D9%88%D9%84%D8%A7%D9%8A%D8%A9%20%D9%86%D8%B2%D9%88%D9%89&ftid=0x3e8ef9000d83d30f:0xa2e9817459d4e272&entry=gps"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              class="map-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+
+            <span>Open in Google Maps</span>
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</main>

@@ -1,0 +1,441 @@
+/* ==========================================
+   PRODUCT CARD - أفقي (صورة يمين / تفاصيل يسار)
+   ========================================== */
+
+.product-card {
+  position: relative;
+  background: #ffffff;
+
+  /* حدود خضراء للكارد */
+  border: 1.5px solid var(--brand-sage);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(40, 64, 56, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  /* الصورة على اليمين والتفاصيل على اليسار */
+  display: flex;
+  flex-direction: row-reverse;
+
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-dark);
+  box-shadow: 0 8px 18px rgba(40, 64, 56, 0.14);
+}
+
+/* ==========================================
+   IMAGE (يمين)
+   ========================================== */
+
+.product-image {
+  flex: 0 0 42%;
+  width: 42%;
+  min-height: 112px;
+
+  overflow: hidden;
+  background: #eef1ed;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.03);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef1ed;
+  color: #809a89;
+  font-size: 13px;
+}
+
+/* ==========================================
+   CONTENT (يسار)
+   ========================================== */
+
+.product-content {
+  padding: 8px 13px;
+  background: #ffffff;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px px;
+}
+
+.product-name h3 {
+  margin: 0;
+  color: #284038;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.product-name p {
+  margin: 0;
+  color: #809a89;
+  font-size: 11px;
+  font-weight: 500;
+  direction: rtl;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   PRICES (KARD)
+   ========================================== */
+
+.product-price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #e1e5e1;
+}
+
+.price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #4e5f57;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.price-type {
+  color: #4e5f57;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.price-value {
+  color: #d9a864;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.price-value.single-price {
+  margin-left: auto;
+}
+
+/* ==========================================
+   DETAILS OVERLAY
+   ========================================== */
+
+.details-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(40, 64, 56, 0.68);
+  backdrop-filter: blur(3px);
+}
+
+/* ==========================================
+   DETAILS MODAL
+   ========================================== */
+
+.details-modal {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #d6ddd8;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(40, 64, 56, 0.28);
+}
+
+/* ==========================================
+   CLOSE
+   ========================================== */
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(128, 154, 137, 0.4);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #284038;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.close-button:hover {
+  background: #284038;
+  color: #d9a864;
+  border-color: #284038;
+}
+
+/* ==========================================
+   DETAILS IMAGE
+   ========================================== */
+
+.details-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #eef1ed;
+}
+
+.details-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================
+   DETAILS CONTENT
+   ========================================== */
+
+.details-content {
+  padding: 22px 24px 26px;
+}
+
+.details-content h2 {
+  margin: 0;
+  color: #284038;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.details-content h3 {
+  margin: 6px 0 18px;
+  color: #809a89;
+  font-family: var(--primary-font, 'Cairo', sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  direction: rtl;
+  line-height: 1.4;
+}
+
+.description {
+  margin: 0;
+  color: #4e5f57;
+  font-family: var(--primary-font, 'Cairo', sans-serif);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ==========================================
+   INGREDIENTS
+   ========================================== */
+
+.ingredients {
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid #e1e5e1;
+}
+
+.ingredients h4 {
+  margin: 0 0 10px;
+  color: #284038;
+  font-family: var(--primary-font, 'Cairo', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ingredients ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #809a89;
+  font-family: var(--primary-font, 'Cairo', sans-serif);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+/* ==========================================
+   DETAILS PRICES
+   ========================================== */
+
+.details-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #e1e5e1;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: #f5f7f5;
+  font-family: var(--primary-font, 'Cairo', sans-serif);
+}
+
+.price-row .price-type {
+  color: #4e5f57;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.price-row .price-value {
+  color: #d9a864;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.price-row .price-value.single-price {
+  margin-left: auto;
+}
+
+/* ==========================================
+   MOBILE - كاردات أصغر على الهاتف
+   ========================================== */
+
+@media (max-width: 600px) {
+  .product-card {
+    border-radius: 10px;
+    flex-direction: row-reverse;
+  }
+
+  .product-image {
+    flex: 0 0 32%;
+    width: 32%;
+    min-height: 72px;
+  }
+
+  .product-content {
+    padding: 5px 7px;
+  }
+
+  .product-name {
+    gap: 3px;
+  }
+
+  .product-name h3 {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .product-name p {
+    font-size: 8.5px;
+    max-width: 45%;
+  }
+
+  .product-price {
+    margin-top: 4px;
+    padding-top: 4px;
+    gap: 3px;
+  }
+
+  .price,
+  .price-type,
+  .price-value {
+    font-size: 8.5px;
+    line-height: 1.15;
+  }
+
+  .details-overlay {
+    padding: 12px;
+  }
+
+  .details-modal {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 15px;
+  }
+
+  .details-content {
+    padding: 18px 18px 22px;
+  }
+
+  .details-content h2 {
+    font-size: 20px;
+  }
+
+  .details-content h3 {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .description {
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .ingredients h4 {
+    font-size: 14px;
+  }
+
+  .ingredients ul {
+    font-size: 13px;
+  }
+
+  .details-prices {
+    margin-top: 20px;
+    padding-top: 14px;
+    gap: 7px;
+  }
+
+  .price-row {
+    padding: 7px 11px;
+    gap: 12px;
+  }
+
+  .price-row .price-type,
+  .price-row .price-value {
+    font-size: 9.5px;
+  }
+}

@@ -1,0 +1,266 @@
+/* ==========================================
+   PAGE CONTAINER
+   ========================================== */
+
+.page {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 30px 0 50px;
+}
+
+/* ==========================================
+   PAGE TITLE
+   ========================================== */
+
+.page h1 {
+  margin: 0 0 28px;
+  text-align: center;
+  color: var(--brand-dark);
+  font-family: var(--heading-font);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* ==========================================
+   BRANCHES LIST
+   ========================================== */
+
+.branches-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================
+   BRANCH CARD (الكارد الرئيسي - كل الكلام بداخله)
+   حدود خضراء + ظل
+   ========================================== */
+
+.branch-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 20px 22px;
+
+  background: var(--surface-color);
+
+  /* حدود خضراء + ظل */
+  border: 1.5px solid var(--brand-sage);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(128, 154, 137, 0.18);
+
+  overflow: hidden;
+
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.branch-card:hover {
+  border-color: var(--brand-dark);
+  box-shadow: 0 8px 20px rgba(128, 154, 137, 0.25);
+}
+
+/* ==========================================
+   BRANCH NAMES
+   ========================================== */
+
+.branch-name-en {
+  margin: 0;
+  color: var(--brand-dark);
+  font-family: var(--heading-font);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.branch-name-ar {
+  margin: 0;
+  color: var(--brand-sage);
+  font-family: var(--primary-font);
+  font-size: 15px;
+  font-weight: 500;
+  direction: rtl;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   PHONE
+   ========================================== */
+
+.branch-phone {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--brand-gold);
+  font-family: var(--primary-font);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  direction: ltr;
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.branch-phone:hover {
+  color: var(--brand-dark);
+}
+
+/* ==========================================
+   BRANCH LOCATION (داخل نفس الكارد)
+   خط أخضر علوي + محتوى العنوان والزر
+   ========================================== */
+
+.branch-location {
+  width: 100%;
+  box-sizing: border-box;
+
+  margin-top: 10px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(128, 154, 137, 0.35);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* صف العنوان مع الأيقونة */
+.branch-location-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--brand-sage);
+
+  font-family: var(--primary-font);
+  font-size: 12.5px;
+  font-weight: 500;
+
+  direction: rtl;
+  line-height: 1.5;
+}
+
+.branch-location-info .map-icon {
+  color: var(--brand-sage);
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.branch-location-text {
+  color: var(--brand-sage);
+}
+
+/* زر فتح الخريطة */
+.branch-map-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: fit-content;
+  padding: 7px 15px;
+
+  border: 1px solid rgba(128, 154, 137, 0.55);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(128, 154, 137, 0.18);
+
+  background: rgba(217, 168, 100, 0.06);
+
+  color: var(--brand-gold);
+  font-family: var(--primary-font);
+  font-size: 11.5px;
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.branch-map-button:hover {
+  background: var(--brand-gold);
+  color: var(--brand-dark);
+  border-color: var(--brand-gold);
+  box-shadow: 0 4px 10px rgba(217, 168, 100, 0.25);
+}
+
+.map-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media (max-width: 900px) {
+  .page {
+    width: calc(100% - 32px);
+  }
+
+  .branch-card {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .page {
+    width: calc(100% - 24px);
+    padding: 22px 0 40px;
+  }
+
+  .page h1 {
+    font-size: 1.5rem;
+    margin-bottom: 22px;
+  }
+
+  .branch-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px 16px;
+    border-radius: 14px;
+  }
+
+  .branch-name-en {
+    font-size: 1.15rem;
+  }
+
+  .branch-name-ar {
+    font-size: 13px;
+  }
+
+  .branch-phone {
+    font-size: 14px;
+  }
+
+  .branch-location {
+    margin-top: 8px;
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .branch-map-button {
+    font-size: 10.5px;
+    padding: 6px 12px;
+  }
+
+  .map-icon {
+    width: 12px;
+    height: 12px;
+  }
+}

@@ -1,0 +1,21 @@
+<section class="category-filter">
+  <button
+    type="button"
+    [class.active]="selectedCategoryId === 'all'"
+    (click)="selectCategory('all')"
+  >
+    <span>ALL ITEMS</span>
+    <span>جميع العناصر</span>
+  </button>
+
+  @for (category of categories; track category.id) {
+    <button
+      type="button"
+      [class.active]="selectedCategoryId === category.id"
+      (click)="selectCategory(category.id)"
+    >
+      <span>{{ category.nameEn }}</span>
+      <span>{{ category.nameAr }}</span>
+    </button>
+  }
+</section>

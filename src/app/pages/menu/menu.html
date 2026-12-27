@@ -1,0 +1,13 @@
+<app-search-bar (searchChanged)="onSearchChanged($event)"></app-search-bar>
+
+<app-category-filter
+  [categories]="categories"
+  [selectedCategoryId]="selectedCategoryId"
+  (categorySelected)="onCategorySelected($event)"
+></app-category-filter>
+
+<section id="menu-section" class="products-section">
+  @for (product of filteredProducts; track product.id) {
+    <app-product-card [product]="product"></app-product-card>
+  }
+</section>

@@ -1,0 +1,15 @@
+<main class="page">
+  <h1>Opening Hours</h1>
+
+  <div class="hours-list">
+    @for (item of cafe.openingHours; track item.day) {
+      <div class="hours-row">
+        <span>
+          {{ item.day }}
+        </span>
+
+        <span> {{ item.open }} - {{ item.close }} </span>
+      </div>
+    }
+  </div>
+</main>

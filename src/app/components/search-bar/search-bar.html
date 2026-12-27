@@ -1,0 +1,12 @@
+<div class="search-bar">
+  <input
+    type="search"
+    [(ngModel)]="searchTerm"
+    (input)="onSearch()"
+    placeholder="Search products..."
+  />
+
+  @if (searchTerm) {
+    <button type="button" (click)="clearSearch()" aria-label="Clear search">×</button>
+  }
+</div>

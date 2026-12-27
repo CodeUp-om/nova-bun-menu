@@ -1,0 +1,232 @@
+/* ==========================================
+   PAGE CONTAINER - كاردات أصغر ومساحة فاضية أكبر
+   ========================================== */
+
+.page {
+  width: min(480px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 28px 0 45px;
+}
+
+/* ==========================================
+   PAGE TITLE
+   ========================================== */
+
+.page h1 {
+  margin: 0 0 24px;
+
+  text-align: center;
+
+  color: var(--brand-dark);
+  font-family: var(--heading-font);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+/* ==========================================
+   CONTACT CARD (أصغر + حدود خضراء + ظل)
+   ========================================== */
+
+.contact-card {
+  background: var(--surface-color);
+
+  border: 1.5px solid var(--brand-sage);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(128, 154, 137, 0.18);
+
+  padding: 18px 18px;
+
+  margin-bottom: 14px;
+
+  overflow: hidden;
+
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.contact-card:hover {
+  border-color: var(--brand-dark);
+  box-shadow: 0 6px 18px rgba(128, 154, 137, 0.25);
+}
+
+.contact-card:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   CARD TITLE
+   ========================================== */
+
+.contact-card-title {
+  margin: 0 0 14px;
+
+  color: var(--brand-dark);
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+/* ==========================================
+   PHONE
+   ========================================== */
+
+.phone-card {
+  text-align: center;
+}
+
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 8px 16px;
+
+  border: 1px solid rgba(217, 168, 100, 0.55);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(217, 168, 100, 0.16);
+
+  background: rgba(217, 168, 100, 0.06);
+
+  color: var(--brand-gold);
+  font-family: var(--primary-font);
+  font-size: 18px;
+  font-weight: 700;
+
+  direction: ltr;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.phone-link:hover {
+  background: var(--brand-gold);
+  color: var(--brand-dark);
+  border-color: var(--brand-gold);
+  box-shadow: 0 4px 10px rgba(217, 168, 100, 0.25);
+}
+
+.phone-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================
+   SOCIAL LINKS
+   - الافتراضي: أخضر صريح بدون شفافية + نص أصفر
+   - الهوفر: التصميم العادي (أبيض + أخضر غامق)
+   ========================================== */
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 8px 14px;
+
+  /* أخضر صريح بدون شفافية */
+  border: 1px solid #284038;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(40, 64, 56, 0.22);
+
+  background: #284038;
+
+  color: #d9a864;
+  font-family: var(--primary-font);
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* الهوفر: التصميم العادي (أبيض + أخضر غامق) */
+.social-link:hover {
+  background: #ffffff;
+  color: #284038;
+  border-color: #d6ddd8;
+  box-shadow: 0 2px 6px rgba(40, 64, 56, 0.12);
+}
+
+/* الأيقونة تتبع لون النص */
+.social-link .contact-icon {
+  color: inherit;
+}
+/* ==========================================
+   ICONS
+   ========================================== */
+
+.contact-icon {
+  width: 15px;
+  height: 15px;
+
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .page {
+    width: calc(100% - 48px);
+    padding: 22px 0 36px;
+  }
+
+  .page h1 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .contact-card {
+    padding: 15px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .contact-card-title {
+    font-size: 0.98rem;
+    margin-bottom: 12px;
+  }
+
+  .phone-link {
+    font-size: 16px;
+    padding: 7px 14px;
+  }
+
+  .phone-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .social-list {
+    gap: 7px;
+  }
+
+  .social-link {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+
+  .contact-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
