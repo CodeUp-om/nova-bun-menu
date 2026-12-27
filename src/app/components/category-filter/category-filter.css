@@ -111,11 +111,9 @@
    HOVER
    ============================== */
 
-.category-filter button:hover {
+.category-filter button:hover:not(.active) {
   border-color: #d9a864;
-
   color: #284038;
-
   background: rgba(217, 168, 100, 0.06);
 }
 
