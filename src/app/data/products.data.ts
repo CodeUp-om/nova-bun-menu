@@ -330,7 +330,7 @@ export const productsData: Product[] = [
   {
     id: '32',
     nameEn: 'Cheese Egg Bun',
-    nameAr: 'وجبة البيض بشرائح الديك الرومي',
+    nameAr: 'بيض بشرائح الديك الرومي',
     categoryId: 'sweet-meals',
     price: 3.3,
     image: 'assets/products/Cheese-Egg-Bun.jpeg',
@@ -360,7 +360,7 @@ export const productsData: Product[] = [
   {
     id: '35',
     nameEn: 'Cheese Sauces Omelette',
-    nameAr: 'أومليت مع صلصات الجبن',
+    nameAr: 'أومليت مع صلصة الجبن',
     categoryId: 'sweet-meals',
     price: 3,
     image: 'assets/products/Cheese-Sauces.jpeg',
